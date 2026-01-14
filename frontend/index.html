@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PiAxis - Mini Detail Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PiAxis - Mini Detail Library</h1>
+            <p>View, search, and get suggestions for architectural details</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <h2>Search Details</h2>
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by title, tags, or description..."
+                    onkeyup="handleSearch()"
+                >
+                <button onclick="handleSearch()">Search</button>
+            </div>
+        </section>
+
+        <!-- Suggestion Form Section -->
+        <section class="suggestion-section">
+            <h2>Get Detail Suggestion</h2>
+            <form id="suggestionForm" onsubmit="handleSuggestion(event)">
+                <div class="form-group">
+                    <label for="hostElement">Host Element:</label>
+                    <select id="hostElement" required>
+                        <option value="">Select Host Element</option>
+                        <option value="External Wall">External Wall</option>
+                        <option value="Internal Wall">Internal Wall</option>
+                        <option value="Window">Window</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="adjacentElement">Adjacent Element:</label>
+                    <select id="adjacentElement" required>
+                        <option value="">Select Adjacent Element</option>
+                        <option value="Slab">Slab</option>
+                        <option value="External Wall">External Wall</option>
+                        <option value="Floor">Floor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exposure">Exposure:</label>
+                    <select id="exposure" required>
+                        <option value="">Select Exposure</option>
+                        <option value="External">External</option>
+                        <option value="Internal">Internal</option>
+                    </select>
+                </div>
+                <button type="submit">Get Suggestion</button>
+            </form>
+            <div id="suggestionResult" class="suggestion-result"></div>
+        </section>
+
+        <!-- Details List Section -->
+        <section class="details-section">
+            <h2>All Details</h2>
+            <div id="detailsList" class="details-list">
+                <p class="loading">Loading details...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
